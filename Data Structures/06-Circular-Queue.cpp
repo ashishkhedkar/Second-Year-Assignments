@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <string>
 using namespace std;
@@ -15,21 +14,14 @@ public:
         rear = -1;
     }
 
-    bool isEmpty() {
-        return front == -1;
-    }
-
-    bool isFull() {
-        return (rear + 1) % MAX == front;
-    }
-
-    void enqueue(const string &job) {
-        if (isFull()) {
+    void enqueue(const string& job) {
+        // Full when the next rear position would reach front.
+        if ((rear + 1) % MAX == front) {
             cout << "Queue is full." << endl;
             return;
         }
 
-        if (isEmpty()) {
+        if (front == -1) {
             front = 0;
             rear = 0;
         } else {
@@ -41,8 +33,9 @@ public:
     }
 
     string dequeue() {
-        if (isEmpty())
+        if (front == -1) {
             return "";
+        }
 
         string job = arr[front];
 
@@ -57,7 +50,7 @@ public:
     }
 
     void display() {
-        if (isEmpty()) {
+        if (front == -1) {
             cout << "Queue is empty." << endl;
             return;
         }
@@ -67,13 +60,18 @@ public:
         while (true) {
             cout << arr[i] << " ";
 
-            if (i == rear)
+            if (i == rear) {
                 break;
+            }
 
             i = (i + 1) % MAX;
         }
 
         cout << endl;
+    }
+
+    int empty() {
+        return front == -1;
     }
 };
 
@@ -99,10 +97,11 @@ int main() {
                 break;
 
             case 2:
-                if (q.isEmpty())
+                if (q.empty()) {
                     cout << "Queue is empty." << endl;
-                else
+                } else {
                     cout << q.dequeue() << " is processed." << endl;
+                }
                 break;
 
             case 3:
@@ -121,4 +120,3 @@ int main() {
 
     return 0;
 }
-
